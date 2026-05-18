@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singapore Property Market 2026</title>
+  <meta name="description" content="A Q1 2026 snapshot of Singapore's property market — HDB resale prices, private residential trends, and the 2026 supply wave." />
+  <meta property="og:title" content="Singapore Property Market 2026" />
+  <meta property="og:description" content="Q1 2026 snapshot: HDB resale prices fell for the first time in 7 years, private homes rose +0.9%, and a record 412 million-dollar HDB deals were struck." />
+  <meta property="og:type" content="article" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #2563eb;
+      --blue-light:  #93c5fd;
+      --blue-faint:  #eff6ff;
+      --red:         #dc2626;
+      --slate-900:   #0f172a;
+      --slate-700:   #334155;
+      --slate-500:   #64748b;
+      --slate-200:   #e2e8f0;
+      --slate-100:   #f1f5f9;
+      --bg:          #f8fafc;
+      --white:       #ffffff;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.03);
+      --shadow-lift: 0 4px 12px rgba(0,0,0,.08);
+      --radius-lg:   12px;
+      --radius-md:   8px;
+      --max-w:       1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate-700);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── Layout helpers ── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    section { padding: 64px 0; }
+    section + section { border-top: 1px solid var(--slate-200); }
+    @media (max-width: 768px) { section { padding: 36px 0; } .container { padding: 0 16px; } }
+
+    /* ── Section headings ── */
+    .section-heading {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-heading::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+      max-width: 60px;
+    }
+    .section-sub {
+      color: var(--slate-500);
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    /* ══════════════════════════════════════════
+       HEADER
+    ══════════════════════════════════════════ */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 40px 24px 36px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .header-text { flex: 1; }
+
+    .header-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-faint);
+      border: 1px solid var(--blue-light);
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--blue); }
+
+    .header-subtitle {
+      font-size: 17px;
+      color: var(--slate-500);
+      max-width: 580px;
+      line-height: 1.5;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: flex-end;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .header-meta .date-label {
+      font-size: 12px;
+      color: var(--slate-500);
+      text-align: right;
+    }
+    .header-meta .date-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: flex-start; padding: 28px 16px 24px; }
+      .header-meta { flex-direction: row; gap: 6px; align-items: center; }
+    }
+
+    /* ══════════════════════════════════════════
+       EXECUTIVE SUMMARY
+    ══════════════════════════════════════════ */
+    .summary-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--blue);
+    }
+    .summary-card p { font-size: 17px; color: var(--slate-700); line-height: 1.75; }
+    .summary-card strong { color: var(--slate-900); }
+    @media (max-width: 768px) { .summary-card { padding: 20px 20px 20px 24px; } }
+
+    /* ══════════════════════════════════════════
+       STAT CARDS
+    ══════════════════════════════════════════ */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1024px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .stat-grid { grid-template-columns: 1fr; } }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .18s ease, transform .18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stat-card:hover {
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-2px);
+    }
+    .stat-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .stat-icon {
+      width: 32px; height: 32px;
+      background: var(--blue-faint);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .stat-icon svg { width: 16px; height: 16px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .stat-number {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 700;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-700);
+      line-height: 1.3;
+    }
+    .stat-change {
+      font-size: 12px;
+      color: var(--slate-500);
+      font-style: italic;
+    }
+    .stat-source {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      gap: 4px;
+      align-items: flex-start;
+      line-height: 1.4;
+    }
+    .stat-source a {
+      color: var(--slate-500);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .stat-source a:hover { color: var(--blue); text-decoration: underline; }
+
+    /* ══════════════════════════════════════════
+       CHARTS
+    ══════════════════════════════════════════ */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 24px;
+    }
+    .chart-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-card.full-width { grid-column: 1 / -1; }
+    .chart-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-bottom: 20px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 340px;
+    }
+    .chart-caption {
+      font-size: 12px;
+      color: var(--slate-500);
+      text-align: center;
+      margin-top: 12px;
+      font-style: italic;
+      line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-wrap { height: 260px; }
+    }
+
+    /* ══════════════════════════════════════════
+       MARKET TRENDS
+    ══════════════════════════════════════════ */
+    .trends-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .trends-grid { grid-template-columns: 1fr; } }
+
+    .trend-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow .18s ease;
+    }
+    .trend-card:hover { box-shadow: var(--shadow-lift); }
+
+    .trend-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .trend-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--slate-900);
+      line-height: 1.4;
+    }
+    .trend-body {
+      font-size: 15px;
+      color: var(--slate-700);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .trend-body strong { color: var(--slate-900); }
+    .trend-source {
+      font-size: 12px;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-100);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+    .trend-source a { color: var(--blue); text-decoration: none; }
+    .trend-source a:hover { text-decoration: underline; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: var(--slate-900);
+      color: var(--slate-500);
+      padding: 48px 0 32px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr; gap: 24px; } }
+
+    .footer-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 12px;
+    }
+    .footer-text {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #64748b;
+    }
+    .footer-text a { color: #93c5fd; text-decoration: none; }
+    .footer-text a:hover { text-decoration: underline; }
+
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 32px auto 0;
+      padding: 20px 24px 0;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom span { font-size: 12px; color: #475569; }
+
+    /* ══════════════════════════════════════════
+       SCROLL-FADE ANIMATION
+    ══════════════════════════════════════════ */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity .45s ease, transform .45s ease;
+      }
+      .fade-in.visible { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="header-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Market Report · Q1 2026
+      </div>
+      <h1>Singapore<br><span>Property Market</span> 2026</h1>
+      <p class="header-subtitle">A Q1 2026 snapshot — HDB resale, private residential, and the supply wave ahead.</p>
+    </div>
+    <div class="header-meta" aria-label="Report date">
+      <span class="date-label">Compiled</span>
+      <span class="date-value">18 May 2026</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     EXECUTIVE SUMMARY
+══════════════════════════════════════════ -->
+<section id="summary" aria-labelledby="summary-heading">
+  <div class="container">
+    <h2 class="section-heading" id="summary-heading">Executive Summary</h2>
+    <p class="section-sub">The big picture in one paragraph.</p>
+    <div class="summary-card fade-in">
+      <p>
+        Singapore's property market entered 2026 in a state of divergence. <strong>HDB resale prices dipped 0.1% in Q1 2026</strong> — the first quarterly decline since Q2 2019 — ending a run of cooling-measure pressure on an overheated mass market, yet in the same quarter a <strong>record 412 flats transacted at or above S$1 million</strong>, exposing a deepening split between the softening mainstream and an accelerating premium segment. On the private side, headline prices rose a further <strong>+0.9% QoQ</strong> (the sixth consecutive quarterly gain), led by suburban Outside Central Region homes at +2.2%, even as overall transaction volumes fell sharply. Against this backdrop, a looming supply wave — nearly double the 2025 cohort of HDB MOP releases, plus ~55,800 private units in the completion pipeline — sets up a pivotal test of how much price resilience the market can sustain in the quarters ahead.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     KEY NUMBERS
+══════════════════════════════════════════ -->
+<section id="numbers" aria-labelledby="numbers-heading">
+  <div class="container">
+    <h2 class="section-heading" id="numbers-heading">Key Numbers</h2>
+    <p class="section-sub">Eight headline figures from HDB and URA's Q1 2026 releases.</p>
+
+    <div class="stat-grid">
+
+      <!-- Card 1 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-number">203.4</div>
+        <div class="stat-label">HDB Resale Price Index</div>
+        <div class="stat-change">−0.1% QoQ · first decline since Q2 2019</div>
+        <div class="stat-source">
+          <span>Q1 2026 ·</span>
+          <a href="https://www.hdb.gov.sg/hdb-pulse/news/2026/1q2026-rpi" target="_blank" rel="noopener">HDB Official Release</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="stat-number">6,285</div>
+        <div class="stat-label">HDB Resale Transactions</div>
+        <div class="stat-change">−4.6% YoY · +19.6% QoQ</div>
+        <div class="stat-source">
+          <span>Q1 2026 ·</span>
+          <a href="https://stackedhomes.com/q1-2026-singapore-hdb-resale-price-analysis/" target="_blank" rel="noopener">Stacked Homes</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="stat-number">412</div>
+        <div class="stat-label">Million-Dollar HDB Deals</div>
+        <div class="stat-change">Record high · +17.4% QoQ</div>
+        <div class="stat-source">
+          <span>Q1 2026 ·</span>
+          <a href="https://propertynet.sg/hdb-resale-flat-prices-2026-million-dollar-trends/" target="_blank" rel="noopener">PropertyNet.SG</a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+        </div>
+        <div class="stat-number">+0.9%</div>
+        <div class="stat-label">URA Private Residential Price Index</div>
+        <div class="stat-change">QoQ · 6th consecutive quarterly rise</div>
+        <div class="stat-source">
+          <span>Q1 2026 final ·</span>
+          <a href="https://www.propertyguru.com.sg/property-guides/ura-private-property-prices-q1-2026-pjx-98370" target="_blank" rel="noopener">URA via PropertyGuru</a>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-number">4,041</div>
+        <div class="stat-label">Private Residential Transactions</div>
+        <div class="stat-change">−39.7% QoQ from 6,699 in Q4 2025</div>
+        <div class="stat-source">
+          <span>Q1 2026 ·</span>
+          <a href="https://www.edgeprop.sg/property-news/private-residential-property-prices-inch-03-q-o-q-1q2026-ura-flash-estimate" target="_blank" rel="noopener">URA via EdgeProp</a>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="stat-number">13,480</div>
+        <div class="stat-label">HDB Flats Reaching MOP in 2026</div>
+        <div class="stat-change">Nearly 2× 2025's 6,970 — full-year forecast</div>
+        <div class="stat-source">
+          <span>2026 forecast ·</span>
+          <a href="https://propertynet.sg/hdb-resale-flat-prices-2026-million-dollar-trends/" target="_blank" rel="noopener">PropertyNet.SG</a>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-number">2.9%</div>
+        <div class="stat-label">Full-Year 2025 HDB Resale Growth</div>
+        <div class="stat-change">vs 9.7% in 2024 — significant slowdown</div>
+        <div class="stat-source">
+          <span>FY 2025 ·</span>
+          <a href="https://propertynet.sg/hdb-resale-flat-prices-2026-million-dollar-trends/" target="_blank" rel="noopener">PropertyNet.SG</a>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="stat-card fade-in" tabindex="0">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="stat-number">~55,800</div>
+        <div class="stat-label">Private Units in Completion Pipeline</div>
+        <div class="stat-change">Units expected to complete in coming years</div>
+        <div class="stat-source">
+          <span>Q1 2026 ·</span>
+          <a href="https://www.propertyguru.com.sg/property-guides/ura-private-property-prices-q1-2026-pjx-98370" target="_blank" rel="noopener">URA via PropertyGuru</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CHARTS
+══════════════════════════════════════════ -->
+<section id="charts" aria-labelledby="charts-heading">
+  <div class="container">
+    <h2 class="section-heading" id="charts-heading">Market Data</h2>
+    <p class="section-sub">Interactive charts — hover for source details.</p>
+
+    <div class="charts-grid">
+
+      <!-- Chart A: HDB 5-room by town (full width) -->
+      <div class="chart-card full-width fade-in">
+        <div class="chart-title">HDB 5-Room Median Resale Price by Town</div>
+        <div class="chart-subtitle">Q1 2026 · 5 most expensive vs 3 most affordable towns · Source: HDB via Stacked Homes &amp; PropertyNet.SG</div>
+        <div class="chart-wrap" style="height:360px;">
+          <canvas id="chartA" aria-label="HDB 5-room median resale price by town, Q1 2026" role="img"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart B: Private price growth (left) -->
+      <div class="chart-card fade-in">
+        <div class="chart-title">Private Residential Price Growth by Segment</div>
+        <div class="chart-subtitle">Q1 2026 QoQ % change · Source: URA via PropertyGuru</div>
+        <div class="chart-wrap">
+          <canvas id="chartB" aria-label="Private residential price growth by segment, Q1 2026" role="img"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart C: HDB cooling (right) -->
+      <div class="chart-card fade-in">
+        <div class="chart-title">HDB Resale Price Growth — Cooling Trend</div>
+        <div class="chart-subtitle">Annual &amp; quarterly % change · Source: HDB, PropertyNet.SG</div>
+        <div class="chart-wrap">
+          <canvas id="chartC" aria-label="HDB resale price annual growth trend 2024 to Q1 2026" role="img"></canvas>
+        </div>
+        <p class="chart-caption">Annual % change in HDB Resale Price Index. Q1 2026 marks the first quarterly decline since Q2 2019.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MARKET TRENDS
+══════════════════════════════════════════ -->
+<section id="trends" aria-labelledby="trends-heading">
+  <div class="container">
+    <h2 class="section-heading" id="trends-heading">Market Trends</h2>
+    <p class="section-sub">Three structural themes shaping Singapore property in 2026.</p>
+
+    <div class="trends-grid">
+
+      <article class="trend-card fade-in">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="trend-number" aria-hidden="true">1</span>
+          <h3 class="trend-heading">HDB Prices Fall for the First Time in 7 Years — as Million-Dollar Deals Hit a Record</h3>
+        </div>
+        <p class="trend-body">
+          Q1 2026's <strong>−0.1% RPI move</strong> broke a streak going back to Q2 2019 — the first quarterly decline in seven years. In the same quarter, <strong>412 flats transacted at ≥ S$1 million</strong>, a record high. The market is splitting into a softening mass segment and an accelerating premium segment. Cooling measures and elevated mortgage costs are bearing down on everyday buyers, while a small cohort of well-heeled upgraders competes fiercely for choice locations.
+        </p>
+        <div class="trend-source">
+          Source: <a href="https://stackedhomes.com/q1-2026-singapore-hdb-resale-price-analysis/" target="_blank" rel="noopener">Stacked Homes — Q1 2026 HDB Resale Analysis</a>
+        </div>
+      </article>
+
+      <article class="trend-card fade-in">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="trend-number" aria-hidden="true">2</span>
+          <h3 class="trend-heading">The OCR Surge: Suburban Private Homes Lead Price Growth</h3>
+        </div>
+        <p class="trend-body">
+          URA's final Q1 2026 numbers show Outside Central Region (suburban) private prices up <strong>+2.2% QoQ</strong>, well ahead of the Rest of Central Region (+0.8%) and Core Central Region (+0.6%). Landed homes slipped −0.4%, correcting from a strong +3.4% gain in Q4 2025. The traditional CCR–OCR price premium is narrowing as <strong>HDB upgraders push into mass-market private homes</strong>, drawn by relatively better value in the suburbs even after the recent price run-up.
+        </p>
+        <div class="trend-source">
+          Source: <a href="https://www.propertyguru.com.sg/property-guides/ura-private-property-prices-q1-2026-pjx-98370" target="_blank" rel="noopener">URA via PropertyGuru — URA Private Property Prices Q1 2026</a>
+        </div>
+      </article>
+
+      <article class="trend-card fade-in">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="trend-number" aria-hidden="true">3</span>
+          <h3 class="trend-heading">The 2026 Supply Wave: 13,480 MOP Flats &amp; ~55,800 Private Units in the Pipeline</h3>
+        </div>
+        <p class="trend-body">
+          2026's MOP cohort is <strong>nearly double 2025's 6,970 flats</strong>, representing a significant new pool of sellers entering the resale market. Simultaneously, URA reports ~55,800 private residential units in the completion pipeline over coming years. Most analysts expect this combined supply pressure to moderate full-year HDB resale price growth to <strong>0.5–5%</strong> (consensus 2–4%), tempering the headline softening without triggering a broad correction.
+        </p>
+        <div class="trend-source">
+          Sources: <a href="https://propertynet.sg/hdb-resale-flat-prices-2026-million-dollar-trends/" target="_blank" rel="noopener">PropertyNet.SG</a> &amp; <a href="https://www.propertyguru.com.sg/property-guides/ura-private-property-prices-q1-2026-pjx-98370" target="_blank" rel="noopener">URA via PropertyGuru</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-section-title">About This Report</div>
+      <p class="footer-text">
+        All figures are drawn from official HDB and URA Q1 2026 releases and reputable Singapore property research outlets including Stacked Homes, PropertyNet.SG, PropertyGuru, EdgeProp, and Little Big Red Dot. The HDB Resale Price Index figure used is the Q1 2026 official release. The URA private residential index figure is the <em>final</em> Q1 2026 release (+0.9% QoQ, published 24 April 2026), not the flash estimate (+0.3%, 1 April 2026).
+      </p>
+    </div>
+    <div>
+      <div class="footer-section-title">Caveats &amp; Sources</div>
+      <p class="footer-text">
+        HDB does not publish a single national median resale price — only town × flat-type medians. National-level flat-type figures cited here are synthesised estimates from secondary aggregators. All primary sources are linked directly on each figure and chart above. This report is compiled from publicly available data as of 18 May 2026.
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Compiled 18 May 2026 · Singapore Property Market 2026</span>
+    <span style="color:#475569;font-style:italic;">This report is for informational purposes only and does not constitute investment advice.</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — Charts + animations
+══════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+  /* ── Shared theme ── */
+  const BLUE      = '#2563eb';
+  const BLUE_MUTED= '#93c5fd';
+  const RED       = '#dc2626';
+  const LABEL_CLR = '#64748b';
+  const TEXT_CLR  = '#334155';
+
+  Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  Chart.defaults.color = LABEL_CLR;
+
+  /* ── Format S$ ── */
+  function fmtSGD(n) {
+    if (n >= 1_000_000) return 'S$' + (n / 1_000_000).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    return 'S$' + n.toLocaleString('en-SG');
+  }
+
+  /* ══════════════════════════════════════════
+     Chart A — HDB 5-room by town (horizontal bar)
+  ══════════════════════════════════════════ */
+  (function() {
+    const towns = [
+      'Toa Payoh', 'Ang Mo Kio', 'Bukit Merah',
+      'Bishan', 'Kallang / Whampoa',
+      'Choa Chu Kang', 'Sembawang', 'Jurong West'
+    ];
+    const prices = [1_100_000, 1_090_000, 1_085_000, 970_000, 930_500, 675_000, 652_500, 635_000];
+    const sources = [
+      'PropertyNet.SG', 'PropertyNet.SG', 'PropertyNet.SG',
+      'PropertyNet.SG', 'PropertyNet.SG',
+      'Stacked Homes', 'Stacked Homes', 'Stacked Homes'
+    ];
+
+    const colors = prices.map((_, i) =>
+      (i === 0 || i === prices.length - 1) ? BLUE : BLUE_MUTED
+    );
+
+    new Chart(document.getElementById('chartA'), {
+      type: 'bar',
+      data: {
+        labels: towns,
+        datasets: [{
+          label: '5-Room Median (S$)',
+          data: prices,
+          backgroundColor: colors,
+          borderRadius: 6,
+          barThickness: 28,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ' ' + fmtSGD(ctx.raw),
+              afterLabel: (ctx) => ' Source: ' + sources[ctx.dataIndex] + ' (HDB Q1 2026)'
+            },
+            backgroundColor: '#0f172a',
+            titleColor: '#f1f5f9',
+            bodyColor: '#cbd5e1',
+            padding: 12,
+            cornerRadius: 8,
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: false,
+            min: 500_000,
+            max: 1_200_000,
+            ticks: {
+              callback: v => fmtSGD(v),
+              font: { size: 11 },
+              maxTicksLimit: 5,
+            },
+            grid: { color: '#f1f5f9' },
+            border: { display: false }
+          },
+          y: {
+            ticks: { font: { size: 13 }, color: TEXT_CLR },
+            grid: { display: false },
+            border: { display: false }
+          }
+        }
+      }
+    });
+  })();
+
+  /* ══════════════════════════════════════════
+     Chart B — Private price growth (vertical bar)
+  ══════════════════════════════════════════ */
+  (function() {
+    const changes   = [2.2, 0.8, 0.6, -0.4];
+    const sourceStr = 'URA Q1 2026 final (24 Apr 2026) via PropertyGuru';
+
+    const colors = changes.map(v => v < 0 ? RED : BLUE);
+    const hoverColors = changes.map(v => v < 0 ? '#b91c1c' : '#1d4ed8');
+
+    new Chart(document.getElementById('chartB'), {
+      type: 'bar',
+      data: {
+        labels: ['OCR (Suburban)', 'RCR (City Fringe)', 'CCR (Core Central)', 'Landed'],
+        datasets: [{
+          label: 'QoQ % change',
+          data: changes,
+          backgroundColor: colors,
+          hoverBackgroundColor: hoverColors,
+          borderRadius: 6,
+          barThickness: 48,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ' ' + (ctx.raw > 0 ? '+' : '') + ctx.raw + '% QoQ',
+              afterLabel: () => ' Source: ' + sourceStr
+            },
+            backgroundColor: '#0f172a',
+            titleColor: '#f1f5f9',
+            bodyColor: '#cbd5e1',
+            padding: 12,
+            cornerRadius: 8,
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: v => (v > 0 ? '+' : '') + v + '%',
+              font: { size: 11 },
+            },
+            grid: { color: '#f1f5f9' },
+            border: { display: false }
+          },
+          x: {
+            ticks: { font: { size: 12 }, color: TEXT_CLR },
+            grid: { display: false },
+            border: { display: false }
+          }
+        }
+      }
+    });
+  })();
+
+  /* ══════════════════════════════════════════
+     Chart C — HDB cooling story
+  ══════════════════════════════════════════ */
+  (function() {
+    const labels  = ['FY 2024', 'FY 2025', 'Q1 2026'];
+    const values  = [9.7, 2.9, -0.1];
+    const sources = [
+      'PropertyNet.SG (HDB data)',
+      'PropertyNet.SG (HDB data)',
+      'HDB Q1 2026 Official Release'
+    ];
+
+    const barColors = values.map(v => v < 0 ? RED : BLUE);
+    const hoverColors = values.map(v => v < 0 ? '#b91c1c' : '#1d4ed8');
+
+    new Chart(document.getElementById('chartC'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'HDB Resale Price Change',
+          data: values,
+          backgroundColor: barColors,
+          hoverBackgroundColor: hoverColors,
+          borderRadius: 6,
+          barThickness: 56,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => ' ' + (ctx.raw > 0 ? '+' : '') + ctx.raw + '%',
+              afterLabel: (ctx) => ' Source: ' + sources[ctx.dataIndex]
+            },
+            backgroundColor: '#0f172a',
+            titleColor: '#f1f5f9',
+            bodyColor: '#cbd5e1',
+            padding: 12,
+            cornerRadius: 8,
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: v => (v > 0 ? '+' : '') + v + '%',
+              font: { size: 11 },
+            },
+            grid: { color: '#f1f5f9' },
+            border: { display: false }
+          },
+          x: {
+            ticks: { font: { size: 13 }, color: TEXT_CLR },
+            grid: { display: false },
+            border: { display: false }
+          }
+        }
+      }
+    });
+  })();
+
+  /* ══════════════════════════════════════════
+     Scroll-fade animation
+  ══════════════════════════════════════════ */
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
